@@ -1,0 +1,6 @@
+# Local training and testing (install from repo root: pip install -r ae/requirements-dev.txt).
+
+-r requirements.txt
+-e ../til-26-ae
+torch>=2.2.0
+tensorboard>=2.14.0

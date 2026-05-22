@@ -2,3 +2,6 @@
 
 fastapi
 uvicorn[standard]
+torch>=2.2.0
+numpy
+omegaconf>=2.3.0

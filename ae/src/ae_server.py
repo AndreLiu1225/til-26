@@ -1,8 +1,8 @@
 """Runs the AE server."""
 
-# Unless you want to do something special with the server, you shouldn't need
-# to change anything in this file.
+from __future__ import annotations
 
+import json
 
 from ae_manager import AEManager
 from fastapi import FastAPI, Request
@@ -13,16 +13,14 @@ manager = AEManager()
 
 @app.post("/ae")
 async def ae(request: Request) -> dict[str, list[dict[str, int]]]:
-    """Feeds an observation into the AE model.
+    """Feed observations into the AE model and return actions."""
+    body = await request.body()
+    if not body.strip():
+        manager.reset()
+        return {"predictions": []}
 
-    Returns action taken given current observation (int)
-    """
-
-    # get observation, feed into model
-    input_json = await request.json()
-
+    input_json = json.loads(body)
     predictions = []
-    # each is a dict with one key "observation" and the value as a dictionary observation
     for instance in input_json["instances"]:
         observation = instance["observation"]
         # reset environment on a new round
@@ -33,10 +31,7 @@ async def ae(request: Request) -> dict[str, list[dict[str, int]]]:
     return {"predictions": predictions}
 
 
-# ------------------------------ RESET REMOVED ------------------------------
-
-
 @app.get("/health")
 def health() -> dict[str, str]:
-    """Health check function for your model."""
+    """Health check endpoint."""
     return {"message": "health ok"}

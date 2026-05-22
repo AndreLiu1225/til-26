@@ -16,8 +16,9 @@ RUN pip install -U pip
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copies your source files.
-COPY src .
+# Model weights and source.
+COPY checkpoints/ checkpoints/
+COPY src/ .
 
 # Starts your model server.
 CMD uvicorn ae_server:app --port 5005 --host 0.0.0.0

@@ -1,0 +1,15 @@
+# Competition defaults for observation normalization (matches bomberman_config.yaml).
+env:
+  grid_size: 16
+  num_iters: 200
+
+entities:
+  agent:
+    max_health: 60.0
+    freeze_turns: 3
+  base:
+    max_health: 100.0
+
+resources:
+  max_team_resources: 100.0
+  max_team_bombs: 50

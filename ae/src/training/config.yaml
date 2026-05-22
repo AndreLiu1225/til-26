@@ -1,0 +1,31 @@
+# Training hyperparameters and environment overrides for RL runs.
+# Evaluation / qualifiers use til_environment/bomberman_config.yaml defaults.
+
+env:
+  render_mode: null
+  novice: false
+
+ppo:
+  total_timesteps: 500_000
+  rollout_steps: 4096
+  update_epochs: 4
+  minibatch_size: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  learning_rate: 0.0003
+  anneal_lr: true
+
+policy:
+  frame_stack: 4
+  conv_channels: [32, 64, 64]
+  hidden_size: 256
+
+logging:
+  log_interval: 1
+  save_interval: 10
+  checkpoint_dir: ../checkpoints
+  run_dir: ../runs
